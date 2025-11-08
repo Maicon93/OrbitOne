@@ -1,0 +1,9 @@
+.git
+node_modules
+vendor
+storage
+bootstrap/cache
+composer.lock
+composer.phar
+Dockerfile
+*.log

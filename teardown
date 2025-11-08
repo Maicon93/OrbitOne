@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+set -e
+
+echo "🛑 Derrubando projeto..."
+
+docker compose down
+
+echo "✅ Projeto parado!"
+echo ""
+echo "💡 Para remover volumes também: docker compose down -v"
+echo ""

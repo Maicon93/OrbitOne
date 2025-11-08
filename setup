@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+set -e
+
+echo "🚀 Iniciando projeto..."
+echo ""
+
+docker compose up -d
+
+echo ""
+echo "⏳ Aguardando MySQL ficar pronto (timeout 60s)..."
+for i in {1..60}; do
+  if docker compose exec -T mysql mysqladmin ping -h localhost --silent 2>/dev/null; then
+    echo "✅ MySQL pronto!"
+    break
+  fi
+  echo -n "."
+  sleep 1
+done
+
+echo ""
+echo ""
+echo "✅ Projeto iniciado!"
+echo ""
+echo "📍 API: http://localhost:8080"
+echo "📍 Telescope: http://localhost:8080/telescope"
+echo "📍 Frontend: http://localhost:5173"
+echo ""
